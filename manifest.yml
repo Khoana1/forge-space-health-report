@@ -1,0 +1,30 @@
+modules:
+  confluence:spacePage:
+    - key: forge-space-health-report-space-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Space Health Report
+      route: space-health-report
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - read:label:confluence
+    - read:content.metadata:confluence
+    - read:content-details:confluence
+    - search:confluence
+    - write:label:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/18f89e13-5c1f-405a-ac8a-dc7736d4251a
